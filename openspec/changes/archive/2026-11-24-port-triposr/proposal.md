@@ -6,7 +6,7 @@ The 3D models of mediaOrquestator are made today by a Python container (`docker/
 
 ## What Changes
 
-- A library `TripoSR.Net` (.NET 8 + TorchSharp) that ports the model, stage by stage, with parity tests against fixtures made once by the Python reference (TripoSR at commit `107cefd`, inside `mediaorquestator/model3d:1`).
+- A library `TripoSR.Net` (.NET 10 + TorchSharp) that ports the model, stage by stage, with parity tests against fixtures made once by the Python reference (TripoSR at commit `107cefd`, inside `mediaorquestator/model3d:1`).
 - The service `TripoSR.Service` (already scaffolded with the whole HTTP contract of `docker/model3d/server.py` and an engine that is not ported yet) gets its real engine, so it answers every call with the same shapes and the same finish of the model (upright, origin at the base, at most 500,000 triangles, colours).
 - Weights are read as they are in `models/model3d` (nothing is downloaded and nothing is copied into the repository); the Python is confined to `tools/`, inside the reference container.
 - **Not ported:** Training, evaluation, the texture baking of the reference (`tsr/bake_texture.py`: the container never uses it), the CUDA `torchmcubes` extension (a CPU marching cubes gives the same mesh).
