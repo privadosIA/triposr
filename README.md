@@ -10,7 +10,7 @@ C# port (.NET 10 + [TorchSharp](https://github.com/dotnet/TorchSharp)) of [Tripo
 |---|---|---|
 | Library | `src/TripoSR.Net/` | `TripoSRPipeline` (picture in, finished model out), the network stage by stage (see the table below), `GlbWriter`, `EngineInfo` (id, version, files of the weights, details) |
 | HTTP service | `src/TripoSR.Service/` | `GET /health`, `GET /engines`, `POST /generate`, `GET /jobs/{id}`, `GET /jobs/{id}/model`, `DELETE /jobs/{id}`, Swagger UI at `/docs`; **the same interface as `docker/model3d/server.py`**, so Veritmo uses it with no change in how it asks. Default port 8790 |
-| Tests | `tests/TripoSR.Net.Tests/` | xUnit: parity of every stage against the golden run, the service in process; the ones that need the weights are skipped, saying so, without `TRIPOSR_CKPT` |
+| Tests | `tests/TripoSR.Net.Tests/` | xUnit: parity of every stage against the golden run, the service in process; the ones that need the weights are skipped, saying so, without `TRIPOSR_CKPT` or without `TRIPOSR_DEVICE` (`cpu` or `cuda`, no silent default) |
 | Tools | `tools/` | the golden run (Python only inside the reference container, to make the fixtures once) |
 
 ## What it ports

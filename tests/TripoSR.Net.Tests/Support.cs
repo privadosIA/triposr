@@ -5,11 +5,11 @@ namespace TripoSR.Net.Tests;
 
 /// <summary>
 /// Where the tests find the real weights: <c>TRIPOSR_CKPT</c> is the weights folder (the layout of the container's <c>/ckpt</c>), never inside the
-/// repository. Tests that need it are marked <see cref="RequiresCheckpointAttribute"/> and are reported as skipped, with the reason, without it.
+/// repository. Tests that need it are marked <see cref="RequiresCheckpointAttribute"/> and are reported as skipped, with the reason, without it or without TRIPOSR_DEVICE (cpu or cuda: there is no silent CPU default).
 /// </summary>
 public static class Checkpoint
 {
-    public static readonly CheckpointEnvironment Env = new("TRIPOSR_CKPT", null, "TRIPOSR_DEVICE");
+    public static readonly CheckpointEnvironment Env = new("TRIPOSR_CKPT", null, "TRIPOSR_DEVICE", deviceRequired: true);
 
     private static readonly Lazy<TorchCheckpoint> Model_ = new(() => TorchCheckpoint.Open(Path.Combine(Dir!, "triposr", "model.ckpt")));
 
